@@ -3,32 +3,126 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DailyLite · 产品演示</title>
+<title>日日轻 DailyLite · 产品演示</title>
+<meta name="description" content="日日轻 DailyLite：独立设计与开发的 AI 饮食与身体记录 App。拍照算热量、对话记账、plog 手账。">
+<meta property="og:title" content="日日轻 DailyLite · 产品演示">
+<meta property="og:description" content="独立设计与开发的 AI 饮食与身体记录 App">
+<meta property="og:image" content="https://killer-fluffybunny.github.io/dailylite-demo/poster.jpg">
+<meta name="theme-color" content="#F6F3EE">
 <style>
-  body{margin:0;background:#F6F3EE;color:#141414;font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif}
-  main{max-width:440px;margin:0 auto;padding:40px 20px 48px;display:flex;flex-direction:column;gap:18px}
-  h1{margin:0;font-size:26px;font-weight:500;letter-spacing:.04em}
-  .en{margin:0;font-size:14px;color:#4E5D45}
-  p{margin:0;font-size:14px;line-height:1.7;color:#4A4640}
-  video{width:100%;border-radius:20px;background:#E7DCCD;display:block}
-  ul{margin:0;padding-left:18px;font-size:13px;line-height:1.8;color:#4A4640}
-  footer{font-size:12px;color:#66615A;text-align:center;margin-top:8px}
+  :root{--bg:#F6F3EE;--paper:#FBFAF6;--ink:#141414;--sub:#66615A;--text:#4A4640;--line:#E6E0D6;--soft:#EFEAE2;--accent:#4E5D45;--peach:#E9897E}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:36px 36px}
+  .serif{font-family:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",serif}
+  main{max-width:1040px;margin:0 auto;padding:44px 22px 56px}
+  header{text-align:center;margin-bottom:34px}
+  .eyebrow{display:inline-block;font-size:12px;letter-spacing:.18em;color:var(--accent);border:1px solid #CFC8BB;border-radius:999px;padding:5px 12px;background:var(--paper)}
+  h1{margin:16px 0 6px;font-size:40px;font-weight:600;letter-spacing:.08em}
+  h1 small{display:block;margin-top:6px;font-size:15px;font-weight:400;letter-spacing:.06em;color:var(--accent);font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif}
+  .lead{margin:14px auto 0;max-width:600px;font-size:15px;line-height:1.8;color:var(--text)}
+  .meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+  .meta span{font-size:12px;color:var(--sub);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+
+  .stage{display:grid;grid-template-columns:1fr;gap:28px;align-items:start}
+  @media (min-width:860px){.stage{grid-template-columns:380px 1fr;gap:48px}}
+  .phone{position:relative;margin:0 auto;width:100%;max-width:380px;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:var(--bg);box-shadow:0 30px 60px rgba(60,50,40,.16),0 6px 16px rgba(60,50,40,.08)}
+  .phone video{display:block;width:100%;aspect-ratio:9/16;background:var(--bg);object-fit:cover}
+  .cap{margin-top:12px;text-align:center;font-size:12px;color:var(--sub)}
+
+  h2{margin:0 0 14px;font-size:20px;font-weight:600;letter-spacing:.06em}
+  .cards{display:grid;gap:12px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .card h3{margin:0 0 6px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+  .card h3 i{font-style:normal;font-size:11px;font-weight:500;color:#fff;background:var(--peach);border-radius:999px;padding:2px 8px;letter-spacing:.04em}
+  .card p{margin:0;font-size:13.5px;line-height:1.75;color:var(--text)}
+  .card.hl{border-color:#E3C4B9;background:#FFF8F3}
+
+  section{margin-top:40px}
+  .stack{display:flex;flex-wrap:wrap;gap:8px}
+  .stack span{font-size:12.5px;color:var(--ink);background:var(--soft);border-radius:8px;padding:6px 10px}
+  .stack span b{font-weight:500;color:var(--sub);margin-right:4px}
+
+  .shot{display:grid;grid-template-columns:1fr;gap:22px;align-items:center}
+  @media (min-width:860px){.shot{grid-template-columns:1fr 340px;align-items:start}}
+  .shot img{display:block;width:100%;max-width:340px;height:auto;margin:0 auto;border-radius:22px;box-shadow:0 20px 44px rgba(60,50,40,.16)}
+  .shot ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.9;color:var(--text)}
+
+  footer{margin-top:44px;text-align:center;font-size:12px;color:var(--sub);line-height:1.8}
+  footer .hand{font-family:"Bradley Hand","Segoe Print","Comic Sans MS",cursive;color:var(--accent);font-size:16px}
 </style>
 </head>
 <body>
 <main>
-  <div>
-    <h1>日日轻</h1>
-    <p class="en">DailyLite · AI 健康记录 App</p>
+  <header>
+    <span class="eyebrow">个人作品 · 独立设计与开发</span>
+    <h1 class="serif">日日轻<small>DailyLite · AI 饮食与身体记录 App</small></h1>
+    <p class="lead">一款温柔、无广告的健康记录 App：拍照算热量、和 AI 助手聊天顺手记账，再把每天吃的拼成一张手账。从产品设计、视觉、前后端到上架，全部一个人完成。</p>
+    <div class="meta"><span>iOS / Android</span><span>React Native · FastAPI</span><span>多模态大模型</span><span>2026</span></div>
+  </header>
+
+  <div class="stage">
+    <div>
+      <div class="phone">
+        <video src="plog-demo.mp4" poster="poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+      </div>
+      <p class="cap">plog 手账功能演示 · 画面为 App 真实运行录制</p>
+    </div>
+
+    <div>
+      <h2 class="serif">核心功能</h2>
+      <div class="cards">
+        <div class="card hl">
+          <h3>plog 手账 <i>视频演示</i></h3>
+          <p>一键抠图在手机本地完成（iOS Vision 前景识别 / Android ML Kit），照片不上传；用距离场算出沿抠图轮廓走的虚线、花边等边框；热量标签直接取自当餐记录；600 多款贴纸按组下载，中文手写字体可选。</p>
+        </div>
+        <div class="card">
+          <h3>拍照算热量</h3>
+          <p>多模态大模型识别每道菜、估算克数，再由营养库计算热量和三大营养素；结果可逐项修正，并给出热量区间而不是一个“精确”数字。</p>
+        </div>
+        <div class="card">
+          <h3>AI 助手小Q</h3>
+          <p>结合用户当天的饮食、饮水和运动记录回答问题；说一句“中午一碗牛肉面”就自动生成记录卡片；支持语音输入。</p>
+        </div>
+        <div class="card">
+          <h3>脚印小路</h3>
+          <p>吃饭、喝水、运动、排便四项轻打卡，连续记录画成一条脚印小路，四项全记插上小旗，用正反馈代替“没完成”的压力。</p>
+        </div>
+      </div>
+    </div>
   </div>
-  <p>无广告美观的健康记录app。</p>
-  <video src="demo.mp4" controls playsinline preload="metadata"></video>
-  <ul>
-    <li>AI 拍照识别菜品，营养库计算热量，可逐项修正</li>
-    <li>对话助手小Q：结合当天记录回答，聊天中自动记账</li>
-    <li>脚印小路可视化连续打卡，补记规则降低放弃率</li>
-  </ul>
-  <footer>独立设计与开发 · React Native + FastAPI + 多模态大模型</footer>
+
+  <section>
+    <h2 class="serif">技术实现</h2>
+    <div class="stack">
+      <span><b>App</b>React Native (Expo) · TypeScript</span>
+      <span><b>图形</b>Skia · SVG</span>
+      <span><b>原生模块</b>Swift / Kotlin：抠图、实况照片</span>
+      <span><b>后端</b>FastAPI · 阿里云</span>
+      <span><b>AI</b>通义千问 Qwen3-VL 视觉 · Qwen3-ASR 语音</span>
+      <span><b>系统能力</b>Apple 健康 · 应用内订阅 · Apple 登录</span>
+      <span><b>适配</b>折叠屏内外屏、横竖版式</span>
+      <span><b>合规</b>ICP 备案 · 隐私政策 · GDPR 跨境同意</span>
+    </div>
+  </section>
+
+  <section class="shot">
+    <div>
+      <h2 class="serif">宣传物料也是自己做的</h2>
+      <ul>
+        <li>用 Playwright 驱动 App 网页版，按 iPhone 6.9 寸逐帧录制 3 倍高清画面</li>
+        <li>用 Remotion（React 写视频）设计镜头：手机不动，主角从屏幕里浮出、放大、再落回原位</li>
+        <li>同一套模板导出 App Store 截图和竖版短视频，界面改了重跑一遍即可</li>
+      </ul>
+    </div>
+    <img src="plog-shot.jpg" alt="plog 宣传图：把今天拼成一张手账" loading="lazy" width="880" height="1912">
+  </section>
+
+  <footer>
+    <div class="hand">Daily Lite</div>
+    每一天，都值得被轻轻记录
+  </footer>
 </main>
 </body>
 </html>
